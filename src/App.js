@@ -3,6 +3,7 @@ import './App.css';
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,12 +65,18 @@ function App() {
           AS
           <span className="brand-bracket">/&gt;</span>
         </div>
-        <div className="nav-links">
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+          <span className={menuOpen ? 'open' : ''}></span>
+          <span className={menuOpen ? 'open' : ''}></span>
+          <span className={menuOpen ? 'open' : ''}></span>
+        </button>
+        <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
           {['home', 'about', 'projects', 'skills', 'contact'].map(section => (
             <a
               key={section}
               href={`#${section}`}
               className={activeSection === section ? 'active' : ''}
+              onClick={() => setMenuOpen(false)}
             >
               <span className="nav-number">0{['home', 'about', 'projects', 'skills', 'contact'].indexOf(section) + 1}.</span>
               {section.charAt(0).toUpperCase() + section.slice(1)}
